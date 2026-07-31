@@ -1,8 +1,8 @@
-# Customer Segmentation using K-Means Clustering and PCA
+# Handwritten Digit Recognition using Artificial Neural Networks (ANN)
 
-**Author:** Pratik Pandey 
+**Author:** Pratik Pandey
 
-**Registration Number:** 23BAI10729 
+**Registration Number:** 23BAI10729
 
 **Application Number:** IN26009588
 
@@ -11,41 +11,50 @@
 **Email ID:** pratik.23bai10729@vitbhopal.ac.in  
 
 ## Objective
-The objective of this project is to segment mall customers into distinct behavioral groups based on demographic details, annual income, and spending scores using K-Means clustering, and visualize the segments in 2D using Principal Component Analysis (PCA)[cite: 2].
+The objective of this project is to develop an Artificial Neural Network (ANN) using TensorFlow/Keras to classify handwritten digits (0–9) from the MNIST dataset to automate postal code recognition[cite: 2].
 
 ## Dataset Link
-- [Kaggle: Mall Customer Segmentation Dataset](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)[cite: 2]
+- [Kaggle: MNIST in CSV](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)[cite: 2]
 
 ## Libraries Used
 - `pandas`
 - `numpy`
 - `matplotlib`
 - `seaborn`
+- `tensorflow` / `keras`
 - `scikit-learn`
 - `kaggle`
 
 ## Methodology
-1. **Data Understanding**: Identified numerical (`Age`, `Annual Income`, `Spending Score`) and categorical (`Gender`) attributes[cite: 2].
+1. **Data Understanding**: Analyzed $28 \times 28$ pixel feature representations (784 features) and visualized raw digit samples[cite: 2].
 2. **Data Preprocessing**:
-   - Confirmed zero missing values[cite: 2].
-   - Dropped non-informative identifier `CustomerID`[cite: 2].
-   - Binary encoded `Gender` (`Male`: 1, `Female`: 0)[cite: 2].
-   - Standardized features using `StandardScaler`[cite: 2].
-3. **Model Development**:
-   - Used the Elbow Method (WCSS) to select optimal clusters ($K = 5$)[cite: 2].
-   - Trained `KMeans` with $K = 5$ to assign cluster labels[cite: 2].
-   - Applied `PCA(n_components=2)` for dimensionality reduction[cite: 2].
-4. **Visualization**: Plotted the Elbow Curve, Customer Segment distributions, and 2D PCA Cluster projections[cite: 2].
+   - Verified no missing values[cite: 2].
+   - Normalized pixel values to the range $[0, 1]$[cite: 2].
+   - Split dataset into 80% training (48,000 samples) and 20% testing (12,000 samples)[cite: 2].
+   - Applied One-Hot Encoding to the target labels[cite: 2].
+3. **Model Architecture**:
+   - **Input Layer**: 784 nodes[cite: 2]
+   - **Hidden Layer 1**: 128 neurons (ReLU activation)[cite: 2]
+   - **Hidden Layer 2**: 64 neurons (ReLU activation)[cite: 2]
+   - **Output Layer**: 10 neurons (Softmax activation)[cite: 2]
+4. **Model Compilation & Training**:
+   - **Optimizer**: Adam[cite: 2]
+   - **Loss Function**: Categorical Crossentropy[cite: 2]
+   - Trained for 10 epochs[cite: 2].
+5. **Evaluation**: Computed test accuracy, loss, confusion matrix, classification report, and plotted accuracy/loss curves per epoch[cite: 2].
+
+## Model Architecture Summary
+
+| Layer | Type | Output Shape | Param # |
+| :--- | :--- | :--- | :--- |
+| `dense` | Dense (ReLU) | (None, 128) | 100,480 |
+| `dense_1` | Dense (ReLU) | (None, 64) | 8,256 |
+| `dense_2` | Dense (Softmax) | (None, 10) | 650 |
 
 ## Results
-- **Optimal Clusters ($K$):** 5 distinct customer groups[cite: 2].
-- **PCA Variance Explained:** Component 1 (33.69%) + Component 2 (26.23%) = **59.92% Total Variance Explained**[cite: 2].
-- **Segments Identified**:
-  1. *High Income, High Spending*: Target VIP Customers.
-  2. *High Income, Low Spending*: Potential growth segment.
-  3. *Low Income, High Spending*: Impulsive shoppers.
-  4. *Low Income, Low Spending*: Frugal shoppers.
-  5. *Average Income, Moderate Spending*: Mainstream baseline customers.
+- **Test Accuracy:** 97.41%[cite: 2]
+- **Test Loss:** 0.0983[cite: 2]
+- **Macro F1-Score:** 0.9739[cite: 2]
 
 ## Conclusion
-Combining K-Means clustering with PCA enables effective multidimensional customer segmentation for targeted marketing campaigns[cite: 2]. While K-Means is restricted by spherical cluster assumptions, PCA effectively simplifies high-dimensional feature spaces for clear business insight[cite: 2].
+The multi-layer ANN accurately classifies handwritten digits, proving the effectiveness of deep hidden layers for automatic feature extraction[cite: 2]. While fully connected networks perform well on normalized datasets like MNIST, CNN architectures remain preferable for complex computer vision tasks due to spatial translation invariance[cite: 2].

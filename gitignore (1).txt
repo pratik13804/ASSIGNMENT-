@@ -1,17 +1,21 @@
 # Dataset files
 *.csv
-Mall_Customers.csv
+mnist_train.csv
+mnist_test.csv
 
-# Kaggle credentials
+# Kaggle API credentials
 kaggle.json
 
-# Jupyter & IDE temporary folders
+# TensorFlow / Keras models & checkpoints
+*.h5
+*.keras
+checkpoint/
+
+# Jupyter & IDE temporary files
 .ipynb_checkpoints/
 .virtual_documents/
 
-# macOS system files
+# System cache
 .DS_Store
-
-# Python cache files
 __pycache__/
 *.pyc

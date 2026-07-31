@@ -1,11 +1,13 @@
 # Dataset files
 *.csv
-data.csv
+Mall_Customers.csv
+
+# Kaggle credentials
+kaggle.json
 
 # Jupyter & IDE temporary folders
 .ipynb_checkpoints/
 .virtual_documents/
-anaconda_projects/
 
 # macOS system files
 .DS_Store

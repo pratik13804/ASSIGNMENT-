@@ -1,20 +1,20 @@
-# Breast Cancer Classification using K-Nearest Neighbors (KNN)
+# Customer Segmentation using K-Means Clustering and PCA
 
 **Author:** Pratik Pandey 
 
-**Registration Number:** 23BAI10729
+**Registration Number:** 23BAI10729 
 
 **Application Number:** IN26009588
 
 **Batch Number:** 1A
 
-**Email ID:** pratik.23bai10729@vitbhopal.ac.in 
+**Email ID:** pratik.23bai10729@vitbhopal.ac.in  
 
 ## Objective
-The objective of this project is to build a K-Nearest Neighbors (KNN) classification model ($k=5$) to accurately classify breast tumors as Malignant (M) or Benign (B) based on diagnostic measurements.
+The objective of this project is to segment mall customers into distinct behavioral groups based on demographic details, annual income, and spending scores using K-Means clustering, and visualize the segments in 2D using Principal Component Analysis (PCA)[cite: 2].
 
 ## Dataset Link
-- [Kaggle: Breast Cancer Wisconsin Diagnostic Dataset](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data)
+- [Kaggle: Mall Customer Segmentation Dataset](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)[cite: 2]
 
 ## Libraries Used
 - `pandas`
@@ -25,20 +25,27 @@ The objective of this project is to build a K-Nearest Neighbors (KNN) classifica
 - `kaggle`
 
 ## Methodology
-1. **Data Understanding**: Identified numerical features and target variable (`diagnosis`), inspecting data types and distributions.
+1. **Data Understanding**: Identified numerical (`Age`, `Annual Income`, `Spending Score`) and categorical (`Gender`) attributes[cite: 2].
 2. **Data Preprocessing**:
-   - Dropped unnecessary columns (`id` and `Unnamed: 32`).
-   - Encoded target variable `diagnosis` (`M`: 1, `B`: 0).
-   - Split dataset into 80% training and 20% testing sets using stratified sampling.
-   - Standardized features using `StandardScaler` to equalize feature contributions across distance metrics.
-3. **Model Development**: Trained a `KNeighborsClassifier` with $k=5$ on the scaled training features.
-4. **Model Evaluation**: Evaluated the model using Accuracy, Precision, Recall, F1-Score, and a Confusion Matrix heatmap.
+   - Confirmed zero missing values[cite: 2].
+   - Dropped non-informative identifier `CustomerID`[cite: 2].
+   - Binary encoded `Gender` (`Male`: 1, `Female`: 0)[cite: 2].
+   - Standardized features using `StandardScaler`[cite: 2].
+3. **Model Development**:
+   - Used the Elbow Method (WCSS) to select optimal clusters ($K = 5$)[cite: 2].
+   - Trained `KMeans` with $K = 5$ to assign cluster labels[cite: 2].
+   - Applied `PCA(n_components=2)` for dimensionality reduction[cite: 2].
+4. **Visualization**: Plotted the Elbow Curve, Customer Segment distributions, and 2D PCA Cluster projections[cite: 2].
 
 ## Results
-- **Accuracy:** 95.61%
-- **Precision:** 97.44%
-- **Recall:** 90.48%
-- **F1-Score:** 0.9383
+- **Optimal Clusters ($K$):** 5 distinct customer groups[cite: 2].
+- **PCA Variance Explained:** Component 1 (33.69%) + Component 2 (26.23%) = **59.92% Total Variance Explained**[cite: 2].
+- **Segments Identified**:
+  1. *High Income, High Spending*: Target VIP Customers.
+  2. *High Income, Low Spending*: Potential growth segment.
+  3. *Low Income, High Spending*: Impulsive shoppers.
+  4. *Low Income, Low Spending*: Frugal shoppers.
+  5. *Average Income, Moderate Spending*: Mainstream baseline customers.
 
 ## Conclusion
-The KNN model ($k=5$) successfully classifies tumor samples with 95.61% accuracy. Feature scaling with `StandardScaler` is essential to prevent distance dominance by large-magnitude features. While highly effective for small diagnostic datasets, KNN's primary limitation is its high memory footprint and query latency when scaling to larger datasets.
+Combining K-Means clustering with PCA enables effective multidimensional customer segmentation for targeted marketing campaigns[cite: 2]. While K-Means is restricted by spherical cluster assumptions, PCA effectively simplifies high-dimensional feature spaces for clear business insight[cite: 2].

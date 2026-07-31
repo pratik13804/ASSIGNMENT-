@@ -1,6 +1,6 @@
-# Employee Attrition Prediction using Decision Tree and Random Forest
+# Image Classification using Convolutional Neural Networks (CNN)
 
-**Author:** Pratik Pandey  
+**Author:** Pratik Pandey   
 
 **Registration Number:** 23BAI10729 
 
@@ -8,46 +8,65 @@
 
 **Batch Number:** 1A
 
-**Email ID:** pratik.23bai10729@vitbhopal.ac.in  
+**Email ID:** pratik.23bai10729@vitbhopal.ac.in
 
 ## Objective
-The goal of this project is to build and compare Decision Tree and Random Forest classification models to predict employee attrition based on demographic, compensation, and job-related attributes[cite: 2].
+The objective of this project is to develop a Convolutional Neural Network (CNN) using TensorFlow/Keras to classify pet images into Cats and Dogs to support automated animal identification[cite: 2].
 
 ## Dataset Link
-- [Kaggle: IBM HR Analytics Employee Attrition & Performance Dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)[cite: 2]
+- [Kaggle: Dog and Cat Classification Dataset](https://www.kaggle.com/datasets/bhavikjikadara/dog-and-cat-classification-dataset)[cite: 2]
 
 ## Libraries Used
 - `pandas`
 - `numpy`
 - `matplotlib`
 - `seaborn`
+- `tensorflow` / `keras`
 - `scikit-learn`
+- `pillow`
 - `kaggle`
 
 ## Methodology
-1. **Data Understanding**: Identified numerical and categorical attributes, confirming `Attrition` as the binary target variable[cite: 2].
+1. **Data Understanding**: Analyzed binary dataset with 24,998 valid RGB images (12,499 Cats, 12,499 Dogs) and displayed sample images[cite: 2].
 2. **Data Preprocessing**:
-   - Verified zero missing values[cite: 2].
-   - Dropped constant/non-informative features (`EmployeeCount`, `EmployeeNumber`, `Over18`, `StandardHours`)[cite: 2].
-   - Encoded binary target `Attrition` (`Yes`: 1, `No`: 0)[cite: 2].
-   - One-hot encoded categorical features (`pd.get_dummies`)[cite: 2].
-   - Split dataset into 80% training and 20% testing sets using stratified sampling[cite: 2].
-3. **Model Development**: Trained a Decision Tree Classifier and a Random Forest Classifier (100 estimators)[cite: 2].
-4. **Model Evaluation**: Evaluated using Accuracy, Precision, Recall, F1-Score, Confusion Matrices, and Feature Importance analysis[cite: 2].
+   - Filtered unreadable/corrupted files[cite: 2].
+   - Resized images to $128 \times 128$ pixels[cite: 2].
+   - Normalized pixel intensity values to $[0, 1]$ range[cite: 2].
+   - Stratified split into 80% Training (19,998 images) and 20% Testing (5,000 images)[cite: 2].
+   - Created batch image generators using `ImageDataGenerator`[cite: 2].
+3. **CNN Architecture**:
+   - **Conv2D Block 1**: 32 filters ($3\times3$, ReLU) + MaxPooling2D ($2\times2$)[cite: 2]
+   - **Conv2D Block 2**: 64 filters ($3\times3$, ReLU) + MaxPooling2D ($2\times2$)[cite: 2]
+   - **Conv2D Block 3**: 128 filters ($3\times3$, ReLU) + MaxPooling2D ($2\times2$)[cite: 2]
+   - **Flatten Layer**
+   - **Dense Layer**: 128 neurons (ReLU)[cite: 2]
+   - **Output Layer**: 1 neuron (Sigmoid)[cite: 2]
+4. **Compilation & Training**:
+   - **Optimizer**: Adam[cite: 2]
+   - **Loss Function**: Binary Crossentropy[cite: 2]
+   - Trained for 10 epochs[cite: 2].
+5. **Evaluation**: Evaluated Test Accuracy, Precision, Recall, F1-Score, Confusion Matrix, and plotted Accuracy/Loss graphs per epoch[cite: 2].
+
+## CNN Architecture Summary
+
+| Layer | Type | Output Shape | Param # |
+| :--- | :--- | :--- | :--- |
+| `conv2d` | Conv2D (32, 3x3) | (None, 126, 126, 32) | 896 |
+| `max_pooling2d` | MaxPooling2D (2x2) | (None, 63, 63, 32) | 0 |
+| `conv2d_1` | Conv2D (64, 3x3) | (None, 61, 61, 64) | 18,496 |
+| `max_pooling2d_1` | MaxPooling2D (2x2) | (None, 30, 30, 64) | 0 |
+| `conv2d_2` | Conv2D (128, 3x3) | (None, 28, 28, 128) | 73,856 |
+| `max_pooling2d_2` | MaxPooling2D (2x2) | (None, 14, 14, 128) | 0 |
+| `flatten` | Flatten | (None, 25088) | 0 |
+| `dense` | Dense (128, ReLU) | (None, 128) | 3,211,392 |
+| `dense_1` | Dense (1, Sigmoid) | (None, 1) | 129 |
 
 ## Results
-
-| Metric | Decision Tree | Random Forest |
-| :--- | :--- | :--- |
-| **Accuracy** | 76.53% | **83.33%** |
-| **Precision** | 31.03% | **41.67%** |
-| **Recall** | **38.30%** | 10.64% |
-| **F1-Score** | **34.29%** | 16.95% |
-
-## Model Comparison
-- **Accuracy & Precision**: Random Forest outperformed Decision Tree in accuracy (83.33%) and precision (41.67%), making significantly fewer false positive errors[cite: 2].
-- **Recall**: Decision Tree captured more actual attrition cases (Recall: 38.30%) than standard Random Forest (10.64%), which biased predictions toward the majority class due to dataset imbalance[cite: 2].
-- **Key Factors**: Feature importance analysis indicated that `MonthlyIncome`, `Age`, and `TotalWorkingYears` are the primary drivers of attrition[cite: 2].
+- **Test Accuracy:** 85.20%[cite: 2]
+- **Test Loss:** 0.7194[cite: 2]
+- **Precision:** 84.43%[cite: 2]
+- **Recall:** 86.32%[cite: 2]
+- **F1-Score:** 85.36%[cite: 2]
 
 ## Conclusion
-Random Forest provides superior generalization ability over single decision trees by combining predictions across an ensemble of decorrelated decision trees[cite: 2]. While single decision trees suffer from high variance and overfitting, random forests are less interpretable ("black-box")[cite: 2]. Addressing class imbalance via class weighting or SMOTE would further improve Random Forest's recall on employee churn[cite: 2].
+The 3-layer CNN effectively extracts spatial features to classify pet images with 85.20% accuracy[cite: 2]. Adding data augmentation and dropout layers can help prevent training overfitting and improve generalization on unseen image variations[cite: 2].
